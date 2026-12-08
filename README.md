@@ -4,8 +4,8 @@ A Raspberry Pi Pico W joins a WiFi network and exposes a small HTTP page. A requ
 
 ## Requirements
 
-- Raspberry Pi Pico 2  connected to the computer by USB
-- MicroPython firmware for Pico 2 with `machine.USBDevice` support
+- Raspberry Pi Pico w connected to the computer by USB
+- MicroPython firmware for Pico w with `machine.USBDevice` support
 - The MicroPython USB device library modules listed below
 - A 2.4 GHz WiFi network reachable by the Pico
 - A host computer that supports USB keyboard wake from sleep and allows this USB device to wake it
