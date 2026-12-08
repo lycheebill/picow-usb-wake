@@ -65,7 +65,8 @@ Thonny mode — reboots into USB-serial mode for Thonny debugging
 Live status: PC state, USB bus, failure/wake/recover counts, temperature, RSSI, uptime, free memory, and next scheduled reboot countdown
 
 ## JSON API
-http://<pico-ip>/status
+
+curl http://<pico-ip>/status
 
 ## USB self-healing
 If the USB keyboard interface fails to open (e.g., after a host-side USB glitch), the Pico automatically re-initializes the USB device:
