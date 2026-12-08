@@ -2,6 +2,8 @@
 
 A Raspberry Pi Pico W joins a WiFi network and exposes a small HTTP page. A request to `/wake` makes it signal USB remote wakeup and send one configurable key stroke to the connected computer.
 
+This fork adds USB self-healing, status monitoring, a gateway watchdog, a 7-day scheduled reboot, Thonny debug mode, and Home Assistant integration on top of the original bluesyann project.
+
 ## Requirements
 
 - Raspberry Pi Pico w connected to the computer by USB
@@ -36,7 +38,7 @@ WIFI_PASSWORD = "your-wifi-password"
 
 Use a DHCP reservation in your router if you want the Pico's printed IP address to remain stable. Avoid committing real WiFi credentials to a public repository.
 
-The default `TEST_MODE = False` enables USB keyboard mode. `KEY_CODE` selects the key sent on a request; it is set to `KeyCode.DOWN` in the current configuration.
+The default `TEST_MODE = False` enables USB keyboard mode. `KEY_CODE` selects the key sent on a request; Unlike the upstream project (which uses KeyCode.DOWN), this fork sends F13 (0x68) as the wake keystroke:
 
 ## Use
 
@@ -50,6 +52,33 @@ The default `TEST_MODE = False` enables USB keyboard mode. `KEY_CODE` selects th
    ```
 
 The Pico attempts USB remote wakeup, waits briefly for the host to resume, then presses and releases the configured key. The root page also includes a button that calls `/wake`.
+
+## Web console
+The root page provides:
+
+Wake up — sends the F13 wake keystroke
+Reboot Pico — confirmation-gated reboot
+Thonny mode — reboots into USB-serial mode for Thonny debugging
+Live status: PC state, USB bus, failure/wake/recover counts, temperature, RSSI, uptime, free memory, and next scheduled reboot countdown
+
+## JSON API
+http://<pico-ip>/status
+
+## USB self-healing
+If the USB keyboard interface fails to open (e.g., after a host-side USB glitch), the Pico automatically re-initializes the USB device:
+
+Fast retry every 3 seconds for the first 3 failures
+Slow retry every 15 seconds thereafter
+Each attempt increments recover_count
+
+## Gateway watchdog
+Every 60 seconds, the Pico checks reachability of its default gateway on port 53 (DNS). If unreachable, it disconnects and re-connects Wi-Fi. This prevents the Pico from becoming silently offline after a router reboot or Wi-Fi hiccup.
+
+## 7-day scheduled reboot
+After REBOOTAFTERMIN (default 7 days) of continuous uptime, the Pico schedules a reboot — but only executes it while the host is awake. If the host is asleep, it re-checks every 60 seconds until the host wakes.
+
+## Thonny mode
+Visiting /thonny (or clicking the button on the web page) writes a thonnymode flag file and reboots. On the next boot, USB CDC serial is enabled so Thonny can connect for debugging. The flag is consumed on boot.
 
 ## USB Serial Recovery
 
@@ -70,3 +99,6 @@ USB remote wake must be supported and enabled by the host. Depending on the oper
 ## Security
 
 The Pico HTTP service has no authentication or TLS. Keep it on a trusted LAN; do not expose port 80 directly to the Internet. If a separate authenticated service or tunnel relays requests to the Pico, protect that public entry point with access controls.
+
+## Credits
+Based on the original bluesyann Pico 2 W USB Wake Service project. USB core modules (usb_core.py, usb_hid.py, usb_keyboard.py) are from micropython-lib (MIT License, © 2022–2024 Angus Gratton).
