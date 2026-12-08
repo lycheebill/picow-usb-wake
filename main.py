@@ -1,5 +1,5 @@
 # Pico W: USB keyboard + WiFi HTTP trigger to wake the host computer.
-# Fused build: template's USB layer + hardened WiFi/HTTP layer.
+# Fused build: original fork's USB layer + hardened WiFi/HTTP layer.
 # V2.6
 # Files to copy to the board root: main.py, usb_core.py, usb_hid.py,
 # usb_keyboard.py.
