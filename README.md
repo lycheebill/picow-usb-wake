@@ -57,8 +57,11 @@ The Pico attempts USB remote wakeup, waits briefly for the host to resume, then 
 The root page provides:
 
 Wake up — sends the F13 wake keystroke
+
 Reboot Pico — confirmation-gated reboot
+
 Thonny mode — reboots into USB-serial mode for Thonny debugging
+
 Live status: PC state, USB bus, failure/wake/recover counts, temperature, RSSI, uptime, free memory, and next scheduled reboot countdown
 
 ## JSON API
