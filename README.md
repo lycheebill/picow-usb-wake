@@ -1,4 +1,4 @@
-# Pico 2  USB Wake Service
+# Pico w USB Wake Service
 
 A Raspberry Pi Pico W joins a WiFi network and exposes a small HTTP page. A request to `/wake` makes it signal USB remote wakeup and send one configurable key stroke to the connected computer.
 
