@@ -1,16 +1,16 @@
-# Pico 2 W USB Wake Service
+# Pico 2  USB Wake Service
 
-A Raspberry Pi Pico 2 W joins a WiFi network and exposes a small HTTP page. A request to `/wake` makes it signal USB remote wakeup and send one configurable key stroke to the connected computer.
+A Raspberry Pi Pico W joins a WiFi network and exposes a small HTTP page. A request to `/wake` makes it signal USB remote wakeup and send one configurable key stroke to the connected computer.
 
 ## Requirements
 
-- Raspberry Pi Pico 2 W connected to the computer by USB
-- MicroPython firmware for Pico 2 W with `machine.USBDevice` support
+- Raspberry Pi Pico 2  connected to the computer by USB
+- MicroPython firmware for Pico 2 with `machine.USBDevice` support
 - The MicroPython USB device library modules listed below
 - A 2.4 GHz WiFi network reachable by the Pico
 - A host computer that supports USB keyboard wake from sleep and allows this USB device to wake it
 
-The firmware was developed with MicroPython 1.29.0 on the Pico 2 W. USB remote wake support and host power settings vary by computer and operating system.
+The firmware was developed with MicroPython 1.29.0 on the Pico w. USB remote wake support and host power settings vary by computer and operating system.
 
 ## Files
 
