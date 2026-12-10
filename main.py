@@ -1,6 +1,6 @@
 # Pico W: USB keyboard + WiFi HTTP trigger to wake the host computer.
 # Fused build: original fork's USB layer + hardened WiFi/HTTP layer.
-# V2.6
+# V2.7
 # Files to copy to the board root: main.py, usb_core.py, usb_hid.py,
 # usb_keyboard.py.
 #
@@ -68,7 +68,7 @@ WATCHDOG_TIMEOUT_S = 3
 
 # Scheduled reboot: once uptime passes this, reboot at the next watchdog
 # tick -- but only while the host is awake (see header note).
-REBOOT_AFTER_MIN = 7 * 24 * 60
+REBOOT_AFTER_MIN = 5 * 24 * 60
 
 LED_FLASH_MS = 100
 LED_REQUEST_MS = 1000
